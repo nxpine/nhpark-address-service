@@ -20,36 +20,44 @@ import com.nxpine.nhpark.address.service.AddressService;
 @CrossOrigin(origins = "*")
 public class AddressController {
 
-    private final AddressService addressService;
+	private final AddressService addressService;
 
-    public AddressController(AddressService addressService) {
-        this.addressService = addressService;
-    }
+	public AddressController(AddressService addressService) {
+		this.addressService = addressService;
+	}
 
-    // PAGE: get all addresses
-    @GetMapping
-    public List<Addresses> getAll() {
-        return addressService.getAllAddresses();
-    }
+	// PAGE: get all addresses
+	@GetMapping
+	public List<Addresses> getAll() {
+		return addressService.getAllAddresses();
+	}
 
-    // PAGE: get single address
-    @GetMapping("/{id}")
-    public Addresses getById(@PathVariable Long id) {
-        return addressService.getAddressById(id);
-    }
-    // Create customer
-    @PostMapping
-    public Addresses create(@RequestBody Addresses newAddress) {
-    	return addressService.createAddress(newAddress);
-    	}
-    
-    @PatchMapping("/{id}")
-    public Addresses update(@PathVariable Long id, @RequestBody Addresses updatedAddress) {
-    	return addressService.updateAddress(id, updatedAddress);
-    }
-  //delete customer
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-    	addressService.deleteAddress(id);
-    }
+	@GetMapping("/customer/{customerId}")
+	public List<Addresses> getAddressesByCustomerId(@PathVariable Long customerId) {
+		return this.addressService.getAddressByCustomerId(customerId);
+
+	}
+
+	// PAGE: get single address
+	@GetMapping("/{id}")
+	public Addresses getById(@PathVariable Long id) {
+		return addressService.getAddressById(id);
+	}
+
+	// Create customer
+	@PostMapping
+	public Addresses create(@RequestBody Addresses newAddress) {
+		return addressService.createAddress(newAddress);
+	}
+
+	@PatchMapping("/{id}")
+	public Addresses update(@PathVariable Long id, @RequestBody Addresses updatedAddress) {
+		return addressService.updateAddress(id, updatedAddress);
+	}
+
+	// delete customer
+	@DeleteMapping("/{id}")
+	public void delete(@PathVariable Long id) {
+		addressService.deleteAddress(id);
+	}
 }

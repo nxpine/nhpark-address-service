@@ -26,4 +26,6 @@ public class Addresses {
     // link to customer
     @Column(name = "customer_id")
     private Long customerId;
+    
+    
 }

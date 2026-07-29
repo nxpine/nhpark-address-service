@@ -16,6 +16,8 @@ public interface AddressService {
 
 	void deleteAddress(Long id);
 
+	List<Addresses> getAddressByCustomerId(Long customerId);
+
     
 }
 

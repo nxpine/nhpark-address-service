@@ -44,4 +44,10 @@ public class AddressServiceImpl implements AddressService {
 	public void deleteAddress(Long id) {
 		addressRepository.deleteById(id);		
 	}
+
+
+	@Override
+	public List<Addresses> getAddressByCustomerId(Long customerId) {
+		return addressRepository.getAddressByCustomerId(customerId);
+	}
 }
