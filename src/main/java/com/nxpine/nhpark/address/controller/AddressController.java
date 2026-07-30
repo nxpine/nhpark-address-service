@@ -32,10 +32,11 @@ public class AddressController {
         return addressService.getAllAddresses();
     }
 
-    // PAGE: get single address
-    @GetMapping("/{id}")
-    public Addresses getById(@PathVariable Long id) {
-        return addressService.getAddressById(id);
+    @GetMapping("/customer/{customerId}")
+    public List<Addresses> getAddressByCustomerId(
+            @PathVariable Long customerId) {
+
+        return addressService.getAddressByCustomerId(customerId);
     }
     // Create customer
     @PostMapping
